@@ -1,73 +1,79 @@
-# Debloating a Sony BRAVIA 2 II (Google TV) and replacing its home screen
+# Debloat your Sony BRAVIA (Google TV)
 
-Removes ads, tracking and preloaded apps over ADB, and replaces the Google TV launcher with a small
-Apple TV style home screen. Done on a BRAVIA 2 II, Android 12. Nothing is uninstalled and no root is needed.
+Remove ads, tracking and preloaded apps, and swap the Google TV home screen for a clean, simple one.
+No root needed, nothing is uninstalled, and you can undo it any time.
+
+Made on a BRAVIA 2 II with Android 12.
 
 ![Home screen](docs/home.png)
 
 ![Inputs menu](docs/inputs.png)
 
-(The Wi-Fi network name is painted over in these screenshots.)
+## What you get
 
-## Results
+- A black home screen with a four-app dock, a grid of all your apps, a large clock and date
+- Quick buttons for Inputs (HDMI, Live TV), Wi-Fi and Settings
+- Your remote's Home and Settings buttons keep working
+- No ads, no recommendation rows, no Samba TV tracking
 
-| Check | Result |
-|---|---|
-| Packages disabled | 25, listed in `backup/disabled-by-us.txt` |
-| New launcher opens on the Home key | Yes, checked on the TV |
-| D-pad navigation, dock, app grid | Checked with injected key presses and screenshots |
-| Inputs menu (HDMI 1-4, Live TV) | Opens the TV app; live video can't be screenshotted |
-| Remote Settings button | Works, confirmed on the real remote |
-| Other remote app buttons | Not tested |
-| RAM saved | Not measured (no reading was taken before debloating) |
+## You need
 
-Sony firmware turns `logdump`, `logdumpservice` and `airplayapp` back on at every reboot.
+- A Windows PC on the same Wi-Fi as the TV
+- Google's [platform-tools](https://developer.android.com/tools/releases/platform-tools), unzipped to `platform-tools\`
+- To build the launcher:
+  - JDK 17 in `toolchain\jdk`
+  - Gradle 8.7 in `toolchain\gradle`
+  - Android SDK (`platforms;android-34` and `build-tools;34.0.0`) in `toolchain\sdk`
 
-## What was disabled
+## Steps
 
-- **Tracking and ads:** Samba TV, Sony promos and Sony Select, Google feedback and partner setup, log dumpers
-- **Sony extras:** eco dashboard, demo modes, AirPlay
-- **Preloaded apps:** SonyLIV, Jio, Crunchyroll, Spotify, Sony Pictures Core, Play Games, Google TV movies,
-  YouTube Music, a game, a TV browser, TalkBack (accessibility screen reader: keep it if anyone needs it)
-- **Replaced:** Google TV launcher and the setup wizard (which otherwise takes over the Home key)
+### 1. Prepare the TV
 
-Kept: Netflix, YouTube, Prime Video, Hotstar, VLC, MX Player, Play Store, Google Assistant, Chromecast,
-firmware updates.
+1. Go to **Settings > System > About** and press **Android TV OS build** 7 times.
+2. Open **Developer options** and turn on **USB debugging** and **Network debugging**.
+3. Note the TV's IP address from the network settings.
 
-## Launcher
-
-Java, `minSdk 26`, in `launcher/`. A four-app dock, a 4-column grid of everything else, one spring-animated
-glass highlight, a clock, and buttons for Inputs, Wi-Fi and Settings. `KeyService` is an accessibility service
-that only maps the remote's Settings button (key code 83), which the TV does not pass to ordinary apps.
-
-## Use it on your own TV
-
-Scripts are for Windows PowerShell. **The package list is for this model. Check it before running it on another TV.**
-
-1. Put Google's [platform-tools](https://developer.android.com/tools/releases/platform-tools) in `platform-tools\`.
-2. To build, put a JDK 17 in `toolchain\jdk`, Gradle 8.7 in `toolchain\gradle`, and the Android SDK
-   (`platforms;android-34`, `build-tools;34.0.0`) in `toolchain\sdk`.
-3. On the TV, turn on Developer options, USB debugging and Network/ADB debugging.
-4. Build and install (use your TV's IP address):
+### 2. Download and build
 
 ```powershell
+git clone https://github.com/Rnitin007/tv-debloat.git
+cd tv-debloat
 powershell -ExecutionPolicy Bypass -File .\build.ps1
+```
+
+### 3. Install the launcher
+
+Use your TV's IP address. Accept the prompt on the TV when it appears.
+
+```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1 192.168.1.50:5555
 ```
 
-`install.ps1` installs the launcher and enables the key service. It does not disable any package.
-To disable them, run one command per line of `backup/disabled-by-us.txt`, the launcher and setup wizard last:
+### 4. Remove the bloat
+
+First open [`backup/disabled-by-us.txt`](backup/disabled-by-us.txt) and delete any app you want to keep.
+
+> **Check your Wi-Fi first.** The list includes the setup wizard. Run
+> `.\platform-tools\adb.exe shell dumpsys wifi` and look at `cname=` for your network. If it names
+> `setupwraith`, forget the network on the TV and join it again before continuing.
 
 ```powershell
-.\platform-tools\adb.exe shell pm disable-user --user 0 <package>
+Get-Content backup\disabled-by-us.txt | Where-Object { $_ -notmatch '^#' } | ForEach-Object { .\platform-tools\adb.exe shell pm disable-user --user 0 $_ }
 ```
 
-Before disabling `com.google.android.tungsten.setupwraith`, run `adb shell dumpsys wifi` and check the
-`cname=` of your saved network. If the setup wizard created it, disabling the wizard deletes the network.
+Press **Home** on your remote to see the new screen.
 
-To change the dock, edit `launcher/app/src/main/res/values/config.xml`, then build and install again.
+### 5. Lock it up
 
-## Undo everything
+Turn **USB debugging** and **Network debugging** off again, and revoke debugging authorisations.
+
+## Customise the dock
+
+Edit `launcher/app/src/main/res/values/config.xml`, then repeat steps 2 and 3.
+
+## Undo
+
+Turn debugging back on, then run:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\restore.ps1 192.168.1.50:5555
@@ -75,12 +81,16 @@ powershell -ExecutionPolicy Bypass -File .\restore.ps1 192.168.1.50:5555
 .\platform-tools\adb.exe shell settings delete secure enabled_accessibility_services
 ```
 
-## When you are done
+## What gets disabled
 
-Network ADB (port 5555) is not encrypted. Turn USB debugging and Network/ADB debugging off on the TV,
-and revoke USB debugging authorisations.
+| Group | Apps |
+|---|---|
+| Tracking and ads | Samba TV, Sony promos, Sony Select, Google feedback and partner setup, log collectors |
+| Sony extras | Eco dashboard, demo modes, AirPlay |
+| Preloaded apps | SonyLIV, Jio, Crunchyroll, Spotify, Sony Pictures Core, Play Games, Google TV movies, YouTube Music, a game, a TV browser |
+| Accessibility | TalkBack screen reader (keep it if anyone in your home uses it) |
+| Home screen | Google TV launcher and setup wizard, replaced by the new launcher |
 
 ## Credits
 
-Font: [Outfit](https://github.com/google/fonts/tree/main/ofl/outfit), SIL Open Font License
-(`launcher/app/src/main/assets/OFL.txt`).
+Font: [Outfit](https://github.com/google/fonts/tree/main/ofl/outfit), SIL Open Font License.
