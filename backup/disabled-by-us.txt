@@ -1,0 +1,26 @@
+# packages disabled by debloat (one per line)
+tv.samba.ssm
+com.sony.dtv.promos
+com.sony.dtv.ecodashboard
+com.sony.dtv.demosupport
+com.sony.dtv.demosystemsupport
+com.sony.dtv.multiscreendemo
+com.google.android.feedback
+com.google.android.partnersetup
+com.sony.dtv.airplayapp
+com.sonyliv
+com.jio.media.stb.ondemand
+com.crunchyroll.crunchyroid
+com.spotify.tv.android
+com.sonypicturescore
+com.google.android.play.games
+com.google.android.videos
+com.google.android.youtube.tvmusic
+com.vectorunit.purple.googleplay
+com.sony.dtv.sonyselect
+com.mediatek.tv.oneworld.logdump
+com.mediatek.tv.oneworld.logdumpservice
+com.internet.tvbrowser
+com.google.android.marvin.talkback
+com.google.android.apps.tv.launcherx
+com.google.android.tungsten.setupwraith

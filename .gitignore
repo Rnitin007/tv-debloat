@@ -1,0 +1,12 @@
+# downloaded tools
+toolchain/
+platform-tools/
+# build output
+launcher/build/
+launcher/app/build/
+launcher/.gradle/
+launcher/local.properties
+# device dumps and raw screenshots can contain personal data
+shots/
+backup/*
+!backup/disabled-by-us.txt
