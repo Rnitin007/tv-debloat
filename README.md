@@ -5,6 +5,21 @@ No root needed, nothing is uninstalled, and you can undo it any time.
 
 Made on a BRAVIA 2 II with Android 12.
 
+## Why I did this
+
+My TV's home screen was full of sponsored banners, recommendations and apps I never open. Some preinstalled
+services, like Samba TV, also track what you watch. I wanted a TV that just shows my apps and gets out of the way.
+
+## Why you might want it too
+
+- **Less clutter:** you see your apps, not ads.
+- **More privacy:** the viewing tracker and promo services are switched off.
+- **Fewer things running:** apps you don't use stop starting in the background.
+- **Safe to try:** nothing is deleted, so you can bring everything back.
+
+**Think twice if** you like Google TV's recommendations and "continue watching" rows, or Google's watchlist.
+Those go away with the old home screen.
+
 ![Home screen](docs/home.png)
 
 ![Inputs menu](docs/inputs.png)
