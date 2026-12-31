@@ -1,28 +1,21 @@
-# Debloat your Sony BRAVIA (Google TV)
+# Your TV, without the noise
 
-Remove ads, tracking and preloaded apps, and swap the Google TV home screen for a clean, simple one.
-No root needed, nothing is uninstalled, and you can undo it any time.
+**Turn on your Sony BRAVIA and see your apps. Nothing else.**
 
-Made on a BRAVIA 2 II with Android 12.
+No sponsored banners. No endless recommendation rows. No Samba TV watching what you watch.
+Just a clean black home screen with your favourites one click away.
 
-## Why I did this
-
-My TV's home screen was full of sponsored banners, recommendations and apps I never open. Some preinstalled
-services, like Samba TV, also track what you watch. I wanted a TV that just shows my apps and gets out of the way.
-
-## Why you might want it too
-
-- **Less clutter:** you see your apps, not ads.
-- **More privacy:** the viewing tracker and promo services are switched off.
-- **Fewer things running:** apps you don't use stop starting in the background.
-- **Safe to try:** nothing is deleted, so you can bring everything back.
-
-**Think twice if** you like Google TV's recommendations and "continue watching" rows, or Google's watchlist.
-Those go away with the old home screen.
+- **It looks better:** a calm, Apple TV style screen with a clock, a dock and your apps.
+- **It respects your privacy:** the viewing tracker and promo services are switched off.
+- **It carries less baggage:** apps you never use stop running in the background.
+- **It's risk-free to try:** no root, nothing deleted, and one script brings it all back.
 
 ![Home screen](docs/home.png)
 
 ![Inputs menu](docs/inputs.png)
+
+Built and used on a BRAVIA 2 II with Android 12. Love Google TV's recommendations and watchlist?
+Keep your current home screen, because this replaces it.
 
 ## What you get
 
